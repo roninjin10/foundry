@@ -14,6 +14,7 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
+libloading = "=0.8.9"
 foundry-cheatcodes.workspace = true
 foundry-common.workspace = true
 foundry-compilers.workspace = true

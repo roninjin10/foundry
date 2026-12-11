@@ -39,6 +39,9 @@ use foundry_evm_core::{
     utils::tx_warm_addresses,
 };
 use foundry_evm_coverage::HitMaps;
+
+#[path = "guillotine_runner/mod.rs"]
+mod guillotine_runner;
 use foundry_evm_networks::arbitrum;
 use foundry_evm_traces::{SparsedTraceArena, TraceRequirements};
 use std::{
@@ -2239,6 +2242,7 @@ impl<FEN: FoundryEvmNetwork> Inspector<TypesFor<FEN>> for InspectorStackRefMut<'
             [&mut inner.script_execution_inspector, &mut inner.printer],
             |inspector| Inspector::<TypesFor<FEN>>::initialize_interp(&mut **inspector, interp),
         );
+        guillotine_runner::run(inner, interp);
     }
 
     fn step(&mut self, interp: &mut InterpreterFor<'_, '_, FEN>) {
