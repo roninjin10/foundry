@@ -10,6 +10,11 @@ curl -L https://foundry.paradigm.xyz | bash
 
 ## Usage
 
+Run `foundryup --help` to inspect the options offline. Each selector needs an
+explicit value. For a local folder whose name starts with a dash, use
+`foundryup --path ./-folder`. Run `bash foundryup/args-test.sh` from the
+repository root to check parsing without downloading or installing anything.
+
 To install the **nightly** version:
 
 ```sh

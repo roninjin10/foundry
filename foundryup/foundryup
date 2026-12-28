@@ -10,10 +10,14 @@ BINS=(forge cast anvil chisel)
 export RUSTFLAGS="-C target-cpu=native"
 
 main() {
-  need_cmd git
-  need_cmd curl
-
   while [[ $1 ]]; do
+    case $1 in
+      -r|--repo|-b|--branch|-v|--version|-p|--path|-P|--pr|-C|--commit)
+        if [[ -z ${2:-} || $2 == -* ]]; then
+          err "$1 requires a value"
+        fi
+        ;;
+    esac
     case $1 in
       --)               shift; break;;
 
@@ -33,6 +37,9 @@ main() {
         exit 1
     esac; shift
   done
+
+  need_cmd git
+  need_cmd curl
 
   # Print the banner after successfully parsing args
   banner
